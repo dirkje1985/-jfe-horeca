@@ -1,0 +1,1225 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JFE HORECA — AI Platform</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --mint: #2ECC8E; --mint-dark: #1fa870; --mint-light: #4dd9a0;
+  --mint-glow: rgba(46,204,142,0.15); --dark: #0a0f0d; --dark2: #111a14;
+  --dark3: #192b1f; --white: #ffffff; --gray: #8a9e92; --border: rgba(46,204,142,0.2);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',sans-serif;background:var(--dark);color:var(--white);overflow-x:hidden}
+body::before{content:'';position:fixed;inset:0;background-image:linear-gradient(rgba(46,204,142,0.04) 1px,transparent 1px),linear-gradient(90deg,rgba(46,204,142,0.04) 1px,transparent 1px);background-size:40px 40px;pointer-events:none;z-index:0}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:0 48px;height:72px;background:rgba(10,15,13,0.95);backdrop-filter:blur(20px);border-bottom:1px solid var(--border)}
+.nav-logo{display:flex;align-items:center;gap:14px;text-decoration:none;cursor:pointer}
+.nav-brand{font-family:'Space Mono',monospace;font-size:15px;font-weight:700;color:var(--mint);letter-spacing:0.05em;line-height:1.1}
+.nav-brand span{color:var(--gray);font-weight:400;font-size:11px;display:block;letter-spacing:0.15em}
+.nav-links{display:flex;gap:8px;list-style:none;align-items:center}
+.nav-links a{color:var(--gray);text-decoration:none;font-size:13px;font-weight:500;padding:6px 12px;border-radius:4px;transition:all 0.2s}
+.nav-links a:hover{color:var(--mint);background:var(--mint-glow)}
+.nav-cta{background:var(--mint)!important;color:var(--dark)!important;font-weight:700!important;padding:8px 18px!important}
+.nav-cta:hover{background:var(--mint-light)!important;color:var(--dark)!important}
+
+/* PAGE SYSTEM */
+.page{display:none;animation:fadeIn 0.3s ease}
+.page.active{display:block}
+.progress-bar{position:fixed;top:72px;left:0;height:2px;background:var(--mint);z-index:99;transition:width 0.1s;width:0%}
+
+@keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:0.4;transform:scale(0.6)}}
+
+/* HERO */
+.hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:120px 48px 80px;position:relative;overflow:hidden}
+.hero-glow{position:absolute;width:700px;height:700px;border-radius:50%;background:radial-gradient(circle,rgba(46,204,142,0.1) 0%,transparent 70%);top:50%;left:65%;transform:translate(-50%,-50%);pointer-events:none}
+.hero-tag{display:inline-flex;align-items:center;gap:8px;background:var(--mint-glow);border:1px solid var(--border);border-radius:100px;padding:6px 16px;font-size:12px;font-weight:600;color:var(--mint);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:32px;width:fit-content;animation:fadeUp 0.8s ease both}
+.hero-tag::before{content:'';width:6px;height:6px;background:var(--mint);border-radius:50%;animation:pulse 2s infinite}
+.hero h1{font-family:'Space Mono',monospace;font-size:clamp(44px,7vw,90px);font-weight:700;line-height:0.95;letter-spacing:-0.02em;margin-bottom:28px;animation:fadeUp 0.8s 0.1s ease both}
+.hero h1 .accent{color:var(--mint)}
+.hero h1 .outline{-webkit-text-stroke:2px var(--mint);color:transparent}
+.hero-sub{font-size:clamp(15px,2vw,19px);color:var(--gray);max-width:540px;line-height:1.7;margin-bottom:48px;animation:fadeUp 0.8s 0.2s ease both}
+.hero-actions{display:flex;gap:16px;flex-wrap:wrap;animation:fadeUp 0.8s 0.3s ease both}
+.hero-locations{display:flex;gap:28px;margin-top:72px;animation:fadeUp 0.8s 0.4s ease both;flex-wrap:wrap}
+.location-pill{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--gray);font-weight:500;cursor:pointer;transition:color 0.2s}
+.location-pill:hover{color:var(--mint)}
+.location-pill::before{content:'';width:8px;height:8px;background:var(--mint);border-radius:2px;transform:rotate(45deg);flex-shrink:0}
+
+/* BUTTONS */
+.btn-primary{background:var(--mint);color:var(--dark);border:none;padding:15px 30px;border-radius:4px;font-size:15px;font-weight:700;cursor:pointer;transition:all 0.2s;text-decoration:none;display:inline-flex;align-items:center;gap:8px;font-family:'DM Sans',sans-serif}
+.btn-primary:hover{background:var(--mint-light);transform:translateY(-2px);box-shadow:0 8px 24px rgba(46,204,142,0.3)}
+.btn-outline{background:transparent;color:var(--mint);border:1px solid var(--border);padding:15px 30px;border-radius:4px;font-size:15px;font-weight:600;cursor:pointer;transition:all 0.2s;text-decoration:none;display:inline-flex;align-items:center;gap:8px;font-family:'DM Sans',sans-serif}
+.btn-outline:hover{border-color:var(--mint);background:var(--mint-glow);transform:translateY(-2px)}
+
+/* STATS BAR */
+.stats-bar{background:var(--dark2);border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:40px 48px;display:grid;grid-template-columns:repeat(4,1fr)}
+.stat-item{padding:0 32px;border-right:1px solid var(--border);text-align:center}
+.stat-item:first-child{padding-left:0}
+.stat-item:last-child{border-right:none}
+.stat-num{font-family:'Space Mono',monospace;font-size:40px;font-weight:700;color:var(--mint);line-height:1;display:block}
+.stat-label{font-size:13px;color:var(--gray);margin-top:6px;font-weight:500}
+
+/* SECTION LAYOUT */
+.section-pad{padding:100px 48px 0}
+.section-tag{font-family:'Space Mono',monospace;font-size:11px;color:var(--mint);letter-spacing:0.2em;text-transform:uppercase;margin-bottom:16px;display:flex;align-items:center;gap:12px}
+.section-tag::before{content:'';width:24px;height:1px;background:var(--mint)}
+.section-title{font-family:'Space Mono',monospace;font-size:clamp(30px,4vw,50px);font-weight:700;line-height:1.1;letter-spacing:-0.02em;margin-bottom:20px}
+.section-title .accent{color:var(--mint)}
+.section-desc{color:var(--gray);font-size:17px;line-height:1.7;max-width:640px;margin-bottom:56px}
+
+/* SIMPLE EXPLANATION BOXES */
+.simple-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;margin-bottom:60px}
+.simple-card{background:var(--dark2);border:1px solid var(--border);padding:36px 28px;transition:all 0.25s;position:relative}
+.simple-card:first-child{border-radius:8px 0 0 8px}
+.simple-card:last-child{border-radius:0 8px 8px 0}
+.simple-card:hover{border-color:var(--mint);background:var(--dark3)}
+.simple-emoji{font-size:36px;margin-bottom:16px}
+.simple-title{font-family:'Space Mono',monospace;font-size:16px;font-weight:700;margin-bottom:10px}
+.simple-text{font-size:14px;color:var(--gray);line-height:1.7}
+.simple-example{background:var(--dark);border:1px solid var(--border);border-radius:4px;padding:12px 14px;margin-top:14px;font-size:12px;color:var(--mint);font-style:italic;line-height:1.5}
+
+/* TABS */
+.tabs-wrap{padding:0 48px 100px}
+.tabs-nav{display:flex;border-bottom:1px solid var(--border);margin-bottom:40px;overflow-x:auto;scrollbar-width:none;gap:0}
+.tabs-nav::-webkit-scrollbar{display:none}
+.tab-btn{background:none;border:none;border-bottom:2px solid transparent;padding:14px 24px;font-size:14px;font-weight:600;color:var(--gray);cursor:pointer;transition:all 0.2s;white-space:nowrap;font-family:'DM Sans',sans-serif;margin-bottom:-1px;display:flex;align-items:center;gap:8px}
+.tab-btn:hover{color:var(--white)}
+.tab-btn.active{color:var(--mint);border-bottom-color:var(--mint)}
+.tab-panel{display:none;animation:fadeIn 0.3s ease}
+.tab-panel.active{display:block}
+
+/* ROLE DETAIL */
+.role-box{background:var(--dark2);border:1px solid var(--border);border-radius:8px;padding:40px;margin-bottom:32px}
+.role-header{display:flex;align-items:center;gap:16px;margin-bottom:32px;padding-bottom:24px;border-bottom:1px solid var(--border)}
+.role-emoji{width:56px;height:56px;background:var(--mint);border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:26px;flex-shrink:0}
+.role-name{font-family:'Space Mono',monospace;font-size:22px;font-weight:700}
+.role-sub{color:var(--mint);font-size:13px;font-weight:600;margin-top:4px}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:36px}
+.col-title{font-family:'Space Mono',monospace;font-size:11px;text-transform:uppercase;letter-spacing:0.15em;color:var(--mint);margin-bottom:16px}
+.check-list{list-style:none}
+.check-list li{display:flex;gap:10px;padding:9px 0;border-bottom:1px solid rgba(46,204,142,0.07);font-size:14px;color:var(--gray);line-height:1.5;align-items:flex-start}
+.check-list li::before{content:'→';color:var(--mint);font-weight:700;flex-shrink:0;margin-top:1px}
+
+/* PROMPTS */
+.prompts-grid{display:grid;gap:16px;margin-top:16px}
+.prompt-card{background:var(--dark);border:1px solid var(--border);border-radius:6px;overflow:hidden;transition:border-color 0.2s}
+.prompt-card:hover{border-color:var(--mint)}
+.prompt-label{background:var(--dark2);padding:10px 16px;font-size:11px;font-weight:700;color:var(--mint);font-family:'Space Mono',monospace;letter-spacing:0.08em;display:flex;justify-content:space-between;align-items:center}
+.prompt-text{padding:14px 16px;font-size:13px;color:var(--gray);font-style:italic;line-height:1.6}
+.copy-btn{background:var(--mint-glow);border:1px solid var(--border);color:var(--mint);padding:4px 10px;border-radius:3px;font-size:10px;font-weight:700;cursor:pointer;font-family:'Space Mono',monospace;transition:all 0.2s}
+.copy-btn:hover{background:var(--mint);color:var(--dark)}
+.copy-btn.copied{background:var(--mint);color:var(--dark)}
+
+/* LOCATION TABS */
+.loc-tabs{display:flex;gap:8px;margin-bottom:24px;flex-wrap:wrap}
+.loc-tab{background:var(--dark2);border:1px solid var(--border);padding:8px 18px;border-radius:100px;font-size:13px;font-weight:600;color:var(--gray);cursor:pointer;transition:all 0.2s}
+.loc-tab:hover{border-color:var(--mint);color:var(--mint)}
+.loc-tab.active{background:var(--mint);border-color:var(--mint);color:var(--dark)}
+.loc-panel{display:none;animation:fadeIn 0.25s ease}
+.loc-panel.active{display:block}
+
+/* ROADMAP */
+.roadmap-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:2px;margin-bottom:60px}
+.rm-phase{background:var(--dark2);border:1px solid var(--border);padding:28px 20px;position:relative;cursor:pointer;transition:all 0.25s}
+.rm-phase:first-child{border-radius:8px 0 0 8px}
+.rm-phase:last-child{border-radius:0 8px 8px 0}
+.rm-phase:hover,.rm-phase.active{border-color:var(--mint);background:var(--dark3)}
+.rm-num{font-family:'Space Mono',monospace;font-size:36px;font-weight:700;color:transparent;-webkit-text-stroke:1px rgba(46,204,142,0.25);line-height:1;margin-bottom:10px}
+.rm-period{font-size:10px;color:var(--mint);font-weight:700;letter-spacing:0.1em;text-transform:uppercase;margin-bottom:6px;font-family:'Space Mono',monospace}
+.rm-title{font-size:14px;font-weight:700;margin-bottom:10px}
+.rm-items{list-style:none}
+.rm-items li{font-size:12px;color:var(--gray);padding:4px 0;padding-left:12px;position:relative;line-height:1.4}
+.rm-items li::before{content:'·';position:absolute;left:0;color:var(--mint);font-size:16px;line-height:1;top:3px}
+.rm-detail{background:var(--dark2);border:1px solid var(--mint);border-radius:8px;padding:36px;display:none;animation:fadeIn 0.3s ease;margin-bottom:60px}
+.rm-detail.active{display:block}
+.rm-detail-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:28px}
+.rm-detail-col h4{font-family:'Space Mono',monospace;font-size:11px;text-transform:uppercase;letter-spacing:0.12em;color:var(--mint);margin-bottom:14px}
+.rm-detail-col ul{list-style:none}
+.rm-detail-col li{font-size:13px;color:var(--gray);padding:7px 0;border-bottom:1px solid rgba(46,204,142,0.07);line-height:1.4;display:flex;gap:8px;align-items:flex-start}
+.rm-detail-col li::before{content:'✓';color:var(--mint);font-weight:700;flex-shrink:0}
+
+/* WEATHER CALCULATOR */
+.weather-calc{background:var(--dark2);border:1px solid var(--border);border-radius:8px;padding:40px;margin-bottom:60px}
+.weather-title{font-family:'Space Mono',monospace;font-size:20px;font-weight:700;margin-bottom:8px}
+.weather-sub{color:var(--gray);font-size:14px;margin-bottom:32px}
+.weather-controls{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-bottom:32px}
+.control-group label{display:block;font-size:12px;font-weight:700;color:var(--mint);font-family:'Space Mono',monospace;letter-spacing:0.08em;margin-bottom:10px}
+.slider-wrap{display:flex;align-items:center;gap:12px}
+.weather-slider{-webkit-appearance:none;appearance:none;width:100%;height:4px;border-radius:2px;background:var(--dark3);outline:none;cursor:pointer}
+.weather-slider::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;border-radius:50%;background:var(--mint);cursor:pointer;box-shadow:0 0 8px rgba(46,204,142,0.4)}
+.slider-val{font-family:'Space Mono',monospace;font-size:16px;font-weight:700;color:var(--mint);min-width:48px;text-align:right}
+.weather-toggles{display:flex;gap:10px;flex-wrap:wrap}
+.weather-toggle{background:var(--dark);border:1px solid var(--border);color:var(--gray);padding:8px 16px;border-radius:100px;font-size:13px;font-weight:600;cursor:pointer;transition:all 0.2s}
+.weather-toggle.active{background:var(--mint);border-color:var(--mint);color:var(--dark)}
+.weather-result{background:var(--dark);border:1px solid var(--border);border-radius:8px;padding:28px;margin-top:24px;display:none}
+.weather-result.show{display:block;animation:fadeIn 0.3s ease}
+.result-header{display:flex;align-items:center;gap:12px;margin-bottom:20px}
+.result-weather-icon{font-size:40px}
+.result-title{font-family:'Space Mono',monospace;font-size:18px;font-weight:700}
+.result-sub{color:var(--mint);font-size:13px;margin-top:2px}
+.result-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:20px}
+.result-card{background:var(--dark2);border:1px solid var(--border);border-radius:6px;padding:20px;text-align:center}
+.result-role{font-size:12px;color:var(--gray);font-weight:600;margin-bottom:6px;text-transform:uppercase;letter-spacing:0.05em}
+.result-count{font-family:'Space Mono',monospace;font-size:36px;font-weight:700;color:var(--mint);line-height:1}
+.result-unit{font-size:12px;color:var(--gray);margin-top:4px}
+.result-shifts{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.shift-card{background:var(--dark2);border:1px solid var(--border);border-radius:4px;padding:12px;text-align:center}
+.shift-time{font-size:11px;color:var(--mint);font-weight:700;font-family:'Space Mono',monospace;margin-bottom:4px}
+.shift-nums{font-size:12px;color:var(--gray)}
+.result-prompt{background:var(--dark2);border:1px solid var(--border);border-radius:4px;padding:14px;margin-top:16px;font-size:12px;color:var(--gray);font-style:italic;line-height:1.6}
+.calc-btn{background:var(--mint);color:var(--dark);border:none;padding:14px 32px;border-radius:4px;font-size:15px;font-weight:700;cursor:pointer;font-family:'DM Sans',sans-serif;transition:all 0.2s;width:100%;margin-top:8px}
+.calc-btn:hover{background:var(--mint-light);transform:translateY(-1px)}
+
+/* TIMELINE */
+.timeline-track{display:grid;grid-template-columns:repeat(4,1fr);gap:2px;margin-bottom:60px}
+.t-phase{background:var(--dark2);border:1px solid var(--border);padding:28px 20px;transition:all 0.25s}
+.t-phase:first-child{border-radius:8px 0 0 8px}
+.t-phase:last-child{border-radius:0 8px 8px 0}
+.t-phase:hover{border-color:var(--mint);background:var(--dark3)}
+.t-num{font-family:'Space Mono',monospace;font-size:42px;font-weight:700;color:transparent;-webkit-text-stroke:1px rgba(46,204,142,0.22);line-height:1;margin-bottom:10px}
+.t-period{font-size:10px;color:var(--mint);font-weight:700;letter-spacing:0.1em;text-transform:uppercase;margin-bottom:6px;font-family:'Space Mono',monospace}
+.t-title{font-size:15px;font-weight:700;margin-bottom:10px}
+.t-items{list-style:none}
+.t-items li{font-size:12px;color:var(--gray);padding:4px 0;padding-left:12px;position:relative;line-height:1.4}
+.t-items li::before{content:'·';position:absolute;left:0;color:var(--mint);font-size:16px;line-height:1;top:3px}
+
+/* LOCATIONS */
+.locations-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:24px;margin-bottom:60px}
+.loc-card{background:var(--dark2);border:1px solid var(--border);border-radius:8px;padding:32px;transition:all 0.25s;position:relative;overflow:hidden}
+.loc-card::after{content:'';position:absolute;bottom:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--mint),transparent);transform:scaleX(0);transform-origin:left;transition:transform 0.3s}
+.loc-card:hover{border-color:var(--mint);transform:translateY(-4px);box-shadow:0 16px 40px rgba(0,0,0,0.3)}
+.loc-card:hover::after{transform:scaleX(1)}
+.loc-num{font-family:'Space Mono',monospace;font-size:11px;color:var(--mint);letter-spacing:0.2em;margin-bottom:10px}
+.loc-name{font-family:'Space Mono',monospace;font-size:20px;font-weight:700;margin-bottom:8px}
+.loc-type{font-size:13px;color:var(--gray);margin-bottom:16px;line-height:1.5}
+.loc-focus{display:flex;flex-wrap:wrap;gap:6px}
+.focus-tag{font-size:11px;background:var(--mint-glow);color:var(--mint);border:1px solid var(--border);padding:3px 10px;border-radius:100px;font-weight:600}
+
+/* HOW-TO STEPS */
+.steps-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px}
+.step-card{background:var(--dark2);border:1px solid var(--border);padding:36px 28px;position:relative;transition:all 0.25s;overflow:hidden}
+.step-card:first-child{border-radius:8px 0 0 8px}
+.step-card:last-child{border-radius:0 8px 8px 0}
+.step-card:hover{border-color:var(--mint);background:var(--dark3)}
+.step-bg-num{font-family:'Space Mono',monospace;font-size:80px;font-weight:700;color:transparent;-webkit-text-stroke:1px rgba(46,204,142,0.12);line-height:1;position:absolute;top:12px;right:16px}
+.step-badge{width:40px;height:40px;background:var(--mint);border-radius:8px;display:flex;align-items:center;justify-content:center;font-family:'Space Mono',monospace;font-size:16px;font-weight:700;color:var(--dark);margin-bottom:20px}
+.step-title{font-family:'Space Mono',monospace;font-size:17px;font-weight:700;margin-bottom:12px;line-height:1.2}
+.step-desc{font-size:14px;color:var(--gray);line-height:1.7}
+.step-action{display:inline-flex;align-items:center;gap:6px;margin-top:18px;color:var(--mint);font-size:13px;font-weight:700;cursor:pointer;transition:gap 0.2s;background:none;border:none;font-family:'DM Sans',sans-serif;padding:0}
+.step-action:hover{gap:10px}
+.instruction-box{background:var(--dark2);border:1px solid var(--border);border-radius:8px;padding:32px;margin-top:24px;display:none;animation:fadeIn 0.3s ease}
+.instruction-box.show{display:block}
+.inst-title{font-family:'Space Mono',monospace;font-size:12px;color:var(--mint);letter-spacing:0.1em;margin-bottom:14px}
+.inst-text{font-size:14px;color:var(--gray);line-height:1.7;font-style:italic;background:var(--dark);border:1px solid var(--border);border-radius:4px;padding:16px}
+
+/* FAQ */
+.faq-grid{display:grid;grid-template-columns:1fr 1fr;gap:2px}
+.faq-item{background:var(--dark2);border:1px solid var(--border);padding:22px 26px;cursor:pointer;transition:all 0.2s}
+.faq-item:hover,.faq-item.open{border-color:var(--mint);background:var(--dark3)}
+.faq-q{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;font-size:15px;font-weight:600;color:var(--white)}
+.faq-toggle{width:24px;height:24px;border-radius:50%;border:1px solid var(--border);display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:all 0.2s;font-size:16px;color:var(--mint);line-height:1}
+.faq-item.open .faq-toggle{background:var(--mint);border-color:var(--mint);color:var(--dark);transform:rotate(45deg)}
+.faq-a{display:none;margin-top:14px;font-size:14px;color:var(--gray);line-height:1.7}
+.faq-item.open .faq-a{display:block;animation:fadeIn 0.2s ease}
+
+/* CTA */
+.cta-section{padding:100px 48px;text-align:center;background:var(--dark2);border-top:1px solid var(--border);position:relative;overflow:hidden}
+.cta-section::before{content:'';position:absolute;width:800px;height:400px;border-radius:50%;background:radial-gradient(circle,rgba(46,204,142,0.07) 0%,transparent 70%);top:50%;left:50%;transform:translate(-50%,-50%);pointer-events:none}
+.cta-title{font-family:'Space Mono',monospace;font-size:clamp(32px,5vw,60px);font-weight:700;line-height:1.1;margin-bottom:20px;letter-spacing:-0.02em}
+.cta-sub{color:var(--gray);font-size:17px;max-width:460px;margin:0 auto 40px;line-height:1.6}
+
+/* FOOTER */
+footer{background:var(--dark);border-top:1px solid var(--border);padding:36px 48px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:20px}
+.footer-brand{font-family:'Space Mono',monospace;font-size:14px;color:var(--mint);font-weight:700}
+.footer-brand span{color:var(--gray);font-weight:400;font-size:12px;display:block;margin-top:2px}
+.footer-links{display:flex;gap:20px;list-style:none;flex-wrap:wrap}
+.footer-links a{color:var(--gray);text-decoration:none;font-size:13px;transition:color 0.2s;cursor:pointer}
+.footer-links a:hover{color:var(--mint)}
+.footer-copy{font-size:12px;color:rgba(138,158,146,0.45)}
+
+/* REVEAL */
+.reveal{opacity:0;transform:translateY(28px);transition:opacity 0.6s ease,transform 0.6s ease}
+.reveal.visible{opacity:1;transform:translateY(0)}
+
+/* INFO BOX */
+.info-box{background:var(--dark3);border:1px solid var(--mint);border-radius:6px;padding:16px 20px;margin:16px 0;font-size:14px;color:var(--gray);line-height:1.6;display:flex;gap:12px;align-items:flex-start}
+.info-icon{font-size:18px;flex-shrink:0;margin-top:1px}
+
+@media(max-width:768px){
+  nav{padding:0 20px}
+  .nav-links{display:none}
+  .hero{padding:100px 20px 60px}
+  .stats-bar{grid-template-columns:repeat(2,1fr);padding:24px 20px}
+  .stat-item{padding:12px;border-right:none;border-bottom:1px solid var(--border)}
+  .section-pad,.tabs-wrap{padding:60px 20px 0}
+  .simple-grid,.two-col,.rm-detail-grid,.result-grid,.result-shifts,.steps-grid,.timeline-track,.roadmap-grid{grid-template-columns:1fr}
+  .simple-card,.step-card,.t-phase,.rm-phase{border-radius:8px!important;margin-bottom:2px}
+  .faq-grid,.locations-grid,.weather-controls{grid-template-columns:1fr}
+  footer{flex-direction:column;padding:28px 20px;text-align:center}
+  .footer-links{justify-content:center}
+}
+</style>
+</head>
+<body>
+
+<div class="progress-bar" id="progressBar"></div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo" onclick="showPage('home')">
+    <svg width="38" height="38" viewBox="0 0 40 40" fill="none">
+      <rect x="2" y="2" width="8" height="8" fill="#2ECC8E"/>
+      <rect x="12" y="2" width="16" height="4" fill="#2ECC8E"/>
+      <rect x="30" y="2" width="8" height="8" fill="#2ECC8E"/>
+      <rect x="2" y="12" width="4" height="16" fill="#2ECC8E"/>
+      <rect x="36" y="12" width="2" height="16" fill="#2ECC8E"/>
+      <rect x="2" y="30" width="12" height="4" fill="#2ECC8E"/>
+      <rect x="16" y="30" width="4" height="8" fill="#2ECC8E"/>
+      <rect x="22" y="34" width="16" height="4" fill="#2ECC8E"/>
+      <rect x="34" y="28" width="4" height="6" fill="#2ECC8E"/>
+    </svg>
+    <div class="nav-brand">JFE HORECA<span>AI PLATFORM</span></div>
+  </div>
+  <ul class="nav-links">
+    <li><a onclick="showPage('home')">Home</a></li>
+    <li><a onclick="showPage('rollen')">Jouw rol</a></li>
+    <li><a onclick="showPage('starten')">Starten</a></li>
+    <li><a onclick="showPage('roadmap')">Roadmap</a></li>
+    <li><a onclick="showPage('locaties')">Locaties</a></li>
+    <li><a onclick="showPage('starten')" class="nav-cta">Start nu →</a></li>
+  </ul>
+</nav>
+
+<!-- ═══════════════════════════════════════════ -->
+<!-- PAGE: HOME -->
+<!-- ═══════════════════════════════════════════ -->
+<div class="page active" id="page-home">
+  <section class="hero">
+    <div class="hero-glow"></div>
+    <div class="hero-tag">JFE Horeca · Breda · AI Platform</div>
+    <h1>Jouw werk.<br><span class="accent">Slimmer.</span><br><span class="outline">Sneller.</span></h1>
+    <p class="hero-sub">Claude is jullie nieuwe AI-assistent. Dit platform legt uit wat het is, hoe je het gebruikt — ook als je nog nooit met AI gewerkt hebt — en hoe jouw werk er over een jaar uitziet.</p>
+    <div class="hero-actions">
+      <button class="btn-primary" onclick="showPage('rollen')">Ontdek jouw rol →</button>
+      <button class="btn-outline" onclick="showPage('starten')">Hoe begin ik?</button>
+    </div>
+    <div class="hero-locations">
+      <div class="location-pill" onclick="showPage('locaties')">Gastrobar de Markt</div>
+      <div class="location-pill" onclick="showPage('locaties')">Holy Moly</div>
+      <div class="location-pill" onclick="showPage('locaties')">Spinola</div>
+      <div class="location-pill" onclick="showPage('locaties')">De Huiskamer</div>
+    </div>
+  </section>
+
+  <div class="stats-bar reveal">
+    <div class="stat-item"><span class="stat-num">4</span><div class="stat-label">JFE Locaties in Breda</div></div>
+    <div class="stat-item"><span class="stat-num">-30%</span><div class="stat-label">Minder schrijftijd per week</div></div>
+    <div class="stat-item"><span class="stat-num">5×</span><div class="stat-label">Sneller dan handmatig</div></div>
+    <div class="stat-item"><span class="stat-num">15 min</span><div class="stat-label">Om klaar te zijn met starten</div></div>
+  </div>
+
+  <!-- Wat is Claude? -->
+  <div class="section-pad reveal">
+    <div class="section-tag">In gewone taal</div>
+    <h2 class="section-title">Wat is Claude<br><span class="accent">eigenlijk?</span></h2>
+    <p class="section-desc">Geen technische termen. Gewoon uitgelegd zodat iedereen begrijpt wat het is en waarom het handig is.</p>
+  </div>
+  <div style="padding:0 48px 100px">
+    <div class="simple-grid reveal">
+      <div class="simple-card">
+        <div class="simple-emoji">🧠</div>
+        <div class="simple-title">Een slimme assistent</div>
+        <div class="simple-text">Claude is een computerprogramma dat heel goed tekst begrijpt en schrijft. Je typt een vraag of opdracht, en Claude geeft direct een antwoord. Vergelijk het met een heel slimme collega die altijd beschikbaar is.</div>
+        <div class="simple-example">"Het is zoals WhatsApp sturen naar iemand die alles weet en nooit slaapt."</div>
+      </div>
+      <div class="simple-card">
+        <div class="simple-emoji">💬</div>
+        <div class="simple-title">Hoe werkt het?</div>
+        <div class="simple-text">Je gaat naar claude.ai (zoals je naar een website gaat), typt wat je nodig hebt en Claude schrijft het voor je. Je kunt het aanpassen, verfijnen en hergebruiken. Geen installatie nodig — werkt gewoon in je browser of app.</div>
+        <div class="simple-example">"Ik typ: schrijf een Instagram post voor ons terras. Claude geeft me 3 varianten. Ik kies de beste."</div>
+      </div>
+      <div class="simple-card">
+        <div class="simple-emoji">⚡</div>
+        <div class="simple-title">Waarom gebruiken?</div>
+        <div class="simple-text">Taken die normaal een uur kosten, doe je in 5 minuten. Je hoeft niet perfect te schrijven — Claude maakt er een professionele tekst van. En als het niet goed is? Zeg het gewoon, Claude past het aan.</div>
+        <div class="simple-example">"Ik typ in gewone taal wat ik wil. Claude maakt er een mooie tekst van. Ik sla hem op. Klaar."</div>
+      </div>
+    </div>
+    <div class="info-box reveal">
+      <span class="info-icon">💡</span>
+      <div><strong style="color:var(--mint)">Heb je ooit WhatsApp gebruikt? Dan kun jij ook Claude gebruiken.</strong> Het enige wat je doet is typen wat je nodig hebt. Claude doet de rest. Je hoeft niks te installeren, niks te programmeren en geen handleiding te lezen.</div>
+    </div>
+  </div>
+
+  <!-- Mini CTA -->
+  <div class="cta-section reveal">
+    <div class="cta-title">Waar wil je<br><span style="color:var(--mint)">beginnen?</span></div>
+    <p class="cta-sub">Kies een onderwerp en we leggen precies uit wat jij moet weten.</p>
+    <div style="display:flex;gap:16px;justify-content:center;flex-wrap:wrap;margin-top:8px">
+      <button class="btn-primary" onclick="showPage('rollen')">Mijn functie →</button>
+      <button class="btn-outline" onclick="showPage('starten')">Hoe starten?</button>
+      <button class="btn-outline" onclick="showPage('roadmap')">De 5 niveaus</button>
+      <button class="btn-outline" onclick="showPage('locaties')">Onze locaties</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════ -->
+<!-- PAGE: ROLLEN -->
+<!-- ═══════════════════════════════════════════ -->
+<div class="page" id="page-rollen">
+  <div style="height:72px"></div>
+  <div class="section-pad reveal">
+    <div class="section-tag">Jouw functie</div>
+    <h2 class="section-title">Wat doet Claude<br><span class="accent">voor jou?</span></h2>
+    <p class="section-desc">Elke functie gebruikt Claude anders. Kies jouw rol en ontdek wat je direct kunt doen, welke prompts werken en hoe jouw werk over 12 maanden veranderd is.</p>
+  </div>
+
+  <div class="tabs-wrap">
+    <div class="tabs-nav">
+      <button class="tab-btn active" onclick="switchTab(this,'marketing')">📢 Marketing</button>
+      <button class="tab-btn" onclick="switchTab(this,'sales')">🤝 Sales</button>
+      <button class="tab-btn" onclick="switchTab(this,'hr')">👥 HR</button>
+      <button class="tab-btn" onclick="switchTab(this,'events')">🎭 Event Manager</button>
+      <button class="tab-btn" onclick="switchTab(this,'planner')">📅 Planner</button>
+    </div>
+
+    <!-- MARKETING -->
+    <div class="tab-panel active" id="tab-marketing">
+      <div class="role-box">
+        <div class="role-header">
+          <div class="role-emoji">📢</div>
+          <div><div class="role-name">Marketing</div><div class="role-sub">Content · Campagnes · Social media · Review management</div></div>
+        </div>
+        <div class="two-col">
+          <div>
+            <div class="col-title">Direct starten — dit doe je deze week</div>
+            <ul class="check-list">
+              <li>Schrijf in 10 minuten 5 social posts voor alle 4 locaties tegelijk</li>
+              <li>Maak event aankondigingen per locatie in de juiste sfeer en toon</li>
+              <li>Genereer e-mailcampagnes voor aankomende events inclusief onderwerpregel</li>
+              <li>Bedenk seizoensacties en thema-ideeën die passen bij elke zaak</li>
+              <li>Schrijf reacties op Google Reviews — professioneel en on-brand</li>
+              <li>Maak een content kalender voor heel kwartaal in 30 minuten</li>
+            </ul>
+          </div>
+          <div>
+            <div class="col-title">Over 6–12 maanden — zo ziet jouw werk eruit</div>
+            <ul class="check-list">
+              <li>Content kalender loopt kwartalen vooruit, bijna automatisch</li>
+              <li>Alle 4 locaties hebben een eigen stem die Claude kent en gebruikt</li>
+              <li>Reviews worden maandelijks geanalyseerd, verbeterpunten direct zichtbaar</li>
+              <li>Jij focust op strategie, merkbeleving en campagne-ideeën</li>
+              <li>De uitvoering van teksten gaat 5x sneller dan voorheen</li>
+              <li>JFE Horeca heeft de sterkste sociale aanwezigheid in Breda</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Locatie-specifieke prompts -->
+      <div class="role-box">
+        <div class="col-title" style="margin-bottom:20px">Prompts per JFE locatie — kopieer en gebruik direct</div>
+        <div class="loc-tabs">
+          <div class="loc-tab active" onclick="switchLoc(this,'m-markt')">Gastrobar de Markt</div>
+          <div class="loc-tab" onclick="switchLoc(this,'m-holy')">Holy Moly</div>
+          <div class="loc-tab" onclick="switchLoc(this,'m-spinola')">Spinola</div>
+          <div class="loc-tab" onclick="switchLoc(this,'m-huiskamer')">De Huiskamer</div>
+        </div>
+
+        <div class="loc-panel active" id="loc-m-markt">
+          <div class="prompts-grid">
+            <div class="prompt-card">
+              <div class="prompt-label">Instagram post — Terras opening<span class="copy-btn" onclick="copyPrompt(this)">Kopieer</span></div>
+              <div class="prompt-text">"Schrijf 3 Instagram posts voor Gastrobar de Markt in Breda voor de opening van ons zomerterras aankomende zaterdag. Sfeer: zonnig, Bredas, gezellig. Doelgroep 25-45 jaar. Gebruik een uitnodigende call-to-action. Max 110 woorden per post. Voeg relevante hashtags toe."</div>
+            </div>
+            <div class="prompt-card">
+              <div class="prompt-label">Weekmenu aankondiging<span class="copy-btn" onclick="copyPrompt(this)">Kopieer</span></div>
+              <div class="prompt-text">"Schrijf een Instagram caption voor het weekmenu van Gastrobar de Markt. Het menu bevat: [vul je gerechten in]. Toon: warm, gastvrij, appellerend aan de zintuigen. Max 80 woorden. Maak mensen hongerig en enthousiast."</div>
+            </div>
+            <div class="prompt-card">
+              <div class="prompt-label">Review beantwoorden<span class="copy-btn" onclick="copyPrompt(this)">Kopieer</span></div>
+              <div class="prompt-text">"Beantwoord deze Google Review voor Gastrobar de Markt professioneel en warm: [plak de review hier]. Erken positieve punten, reageer constructief op kritiek, nodig de gast uit terug te komen. Max 60 woorden. Onderteken met 'Het team van De Markt'."</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="loc-panel" id="loc-m-holy">
+          <div class="prompts-grid">
+            <div class="prompt-card">
+              <div class="prompt-label">Comedy show aankondiging<span class="copy-btn" onclick="copyPrompt(this)">Kopieer</span></div>
+              <div class="prompt-text">"Schrijf een grappige aankondiging voor een comedy show bij Holy Moly op [datum]. Comedian: [naam]. Toon: luchtig, uitnodigend, met een knipoog. Doelgroep 20-40 jaar. Voeg toe: datum, tijd, 'tickets via [link]'. Max 100 woorden. Eindig met een grappige one-liner."</div>
+            </div>
+            <div class="prompt-card">
+              <div class="prompt-label">Event avond social post<span class="copy-btn" onclick="copyPrompt(this)">Kopieer</span></div>
+              <div class="prompt-text">"Schrijf 2 social posts voor Holy Moly Breda: één voor de dag van het event (reminder + sfeer) en één voor daarna (terugblik + bedankje). Event: [naam event]. Toon: energiek en fun. Gebruik emojis spaarzaam maar effectief."</div>
+            </div>
+            <div class="prompt-card">
+              <div class="prompt-label">Maandprogramma aankondiging<span class="copy-btn" onclick="copyPrompt(this)">Kopieer</span></div>
+              <div class="prompt-text">"Maak een overzichtelijke Instagram carousel beschrijving voor het programma van Holy Moly in [maand]. Events: [lijst events]. Toon: enthousiast, gevarieerd, voor elk wat wils. Schrijf ook een pakkende openingszin voor de eerste slide."</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="loc-panel" id="loc-m-spinola">
+          <div class="prompts-grid">
+            <div class="prompt-card">
+              <div class="prompt-label">Event locatie promotie<span class="copy-btn" onclick="copyPrompt(this)">Kopieer</span></div>
+              <div class="prompt-text">"Schrijf een LinkedIn post over Spinola als premium event locatie in Breda voor bedrijfsbijeenkomsten en besloten feesten. Toon: zakelijk maar warm. Benadruk: unieke sfeer, catering, capaciteit [X personen], toplocatie Breda. Voeg een call-to-action toe met contact."</div>
+            </div>
+            <div class="prompt-card">
+              <div class="prompt-label">Before/after event post<span class="copy-btn" onclick="copyPrompt(this)">Kopieer</span></div>
+              <div class="prompt-text">"Schrijf 2 posts voor Spinola: één aankondiging voor een besloten event en één sfeerpost daarna (zonder namen te noemen van gasten). Toon: exclusief, warm, professioneel. Maak mensen nieuwsgierig naar de locatie en mogelijkheden."</div>
+            </div>
+            <div class="prompt-card">
+              <div class="prompt-label">Seizoensaanbod promotie<span class="copy-btn" onclick="copyPrompt(this)">Kopieer</span></div>
+              <div class="prompt-text">"Schrijf een e-mail aan zakelijke relaties over het [zomer/kerst/nieuwjaar] aanbod van Spinola voor bedrijfsfeesten en borrels. Inhoud: [beschrijf aanbod]. Toon: professioneel en verleidelijk. Max 200 woorden. Voeg een duidelijke call-to-action toe."</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="loc-panel" id="loc-m-huiskamer">
+          <div class="prompts-grid">
+            <div class="prompt-card">
+              <div class="prompt-label">Gratis event aankondiging<span class="copy-btn" onclick="copyPrompt(this)">Kopieer</span></div>
+              <div class="prompt-text">"Schrijf een aankondiging voor een gratis evenement bij De Huiskamer in Breda op [datum]. Event: [naam]. Benadruk dat het gratis is en voor iedereen toegankelijk. Toon: uitnodigend, community-gevoel, Bredas warm. Max 120 woorden. Voeg praktische info toe."</div>
+            </div>
+            <div class="prompt-card">
+              <div class="prompt-label">Terras zomerpost<span class="copy-btn" onclick="copyPrompt(this)">Kopieer</span></div>
+              <div class="prompt-text">"Schrijf 3 zomerse social posts voor het grote terras van De Huiskamer (700 stoelen). Sfeer: ontspannen, zonnig, voor iedereen. Varieer de invalshoek: 1) het uitzicht/sfeer, 2) het drinken/eten, 3) de gezelligheid. Elk max 90 woorden."</div>
+            </div>
+            <div class="prompt-card">
+              <div class="prompt-label">Community engagement post<span class="copy-btn" onclick="copyPrompt(this)">Kopieer</span></div>
+              <div class="prompt-text">"Schrijf een interactieve Instagram post voor De Huiskamer die volgers uitnodigt te reageren. Thema: [zomerse avonden / favoriete drankje / wie kom je graag mee]. Toon: laagdrempelig en gezellig. Eindig met een vraag die mensen aanmoedigt te reageren."</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SALES -->
+    <div class="tab-panel" id="tab-sales">
+      <div class="role-box">
+        <div class="role-header">
+          <div class="role-emoji">🤝</div>
+          <div><div class="role-name">Sales</div><div class="role-sub">Offertes · Sponsoring · B2B · Besloten feesten · Arrangementen</div></div>
+        </div>
+        <div class="two-col">
+          <div>
+            <div class="col-title">Direct starten — dit doe je deze week</div>
+            <ul class="check-list">
+              <li>Professionele offertes voor besloten feesten in 5 minuten klaar</li>
+              <li>Sponsorvoorstellen schrijven voor lokale Bredase bedrijven</li>
+              <li>Follow-up e-mails na bezichtigingen, automatisch professioneel</li>
+              <li>Arrangementen beschrijven per locatie en seizoen</li>
+              <li>Gecombineerde pakketten voor alle 4 JFE locaties</li>
+              <li>Salesscripts voor telefonische opvolging</li>
+            </ul>
+          </div>
+          <div>
+            <div class="col-title">Over 6–12 maanden — zo ziet jouw werk eruit</div>
+            <ul class="check-list">
+              <li>Offerteproces is 80% sneller — Claude doet het eerste concept altijd</li>
+              <li>Gecombineerde JFE sponsordossiers voor grotere deals</li>
+              <li>Klantprofielen worden geanalyseerd voor betere upsell</li>
+              <li>Jij voert meer verkoopgesprekken, minder administratie</li>
+              <li>Hogere conversie door snellere en professionalere offertes</li>
+              <li>JFE staat bekend als de meest professionele eventpartner in Breda</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="role-box">
+        <div class="col-title" style="margin-bottom:20px">Prompts per JFE locatie</div>
+        <div class="loc-tabs">
+          <div class="loc-tab active" onclick="switchLoc(this,'s-markt')">Gastrobar de Markt</div>
+          <div class="loc-tab" onclick="switchLoc(this,'s-holy')">Holy Moly</div>
+          <div class="loc-tab" onclick="switchLoc(this,'s-spinola')">Spinola</div>
+          <div class="loc-tab" onclick="switchLoc(this,'s-huiskamer')">De Huiskamer</div>
+        </div>
+        <div class="loc-panel active" id="loc-s-markt">
+          <div class="prompts-grid">
+            <div class="prompt-card"><div class="prompt-label">Terras borrel offerte<span class="copy-btn" onclick="copyPrompt(this)">Kopieer</span></div><div class="prompt-text">"Maak een offerte voor een bedrijfsborrel op het terras van Gastrobar de Markt. Details: [X] personen, [datum], inclusief [drankenpakket/hapjes]. Toon: warm en professioneel. Voeg toe: een korte locatiebeschrijving, wat inclusief is en de prijs per persoon."</div></div>
+            <div class="prompt-card"><div class="prompt-label">Follow-up na bezichtiging<span class="copy-btn" onclick="copyPrompt(this)">Kopieer</span></div><div class="prompt-text">"Schrijf een follow-up e-mail na een locatiebezichtiging bij Gastrobar de Markt. De klant was enthousiast maar twijfelt over [datum/prijs]. Toon: vriendelijk en overtuigend. Bied een kleine extra aan als incentive. Max 150 woorden."</div></div>
+          </div>
+        </div>
+        <div class="loc-panel" id="loc-s-holy">
+          <div class="prompts-grid">
+            <div class="prompt-card"><div class="prompt-label">Bedrijfsuitje comedy<span class="copy-btn" onclick="copyPrompt(this)">Kopieer</span></div><div class="prompt-text">"Schrijf een voorstel voor een bedrijfsuitje bij Holy Moly: een privé comedy show voor [X] medewerkers. Inclusief: exclusieve zaal, drankenpakket, optreden [X] comedians. Toon: enthousiast en zakelijk. Benadruk teambuilding en unieke ervaring."</div></div>
+            <div class="prompt-card"><div class="prompt-label">Sponsorpakket comedy club<span class="copy-btn" onclick="copyPrompt(this)">Kopieer</span></div><div class="prompt-text">"Maak een sponsorpakket voor Holy Moly voor lokale Bredase bedrijven. We bereiken [X] bezoekers per maand, jong publiek 20-40 jaar. Maak pakketten Brons/Zilver/Goud met concrete voordelen: logo's, vermeldingen, gratis kaarten, naming rights."</div></div>
+          </div>
+        </div>
+        <div class="loc-panel" id="loc-s-spinola">
+          <div class="prompts-grid">
+            <div class="prompt-card"><div class="prompt-label">Besloten feest offerte<span class="copy-btn" onclick="copyPrompt(this)">Kopieer</span></div><div class="prompt-text">"Maak een professionele offerte voor een besloten feest op Spinola. Details: [X] personen, [datum], [type event: verjaardag/bruiloft/bedrijfsfeest]. Inclusief: zaalverhuur, catering, [dj/muziek]. Toon: exclusief en zorgzaam. Voeg een warme openingszin toe."</div></div>
+            <div class="prompt-card"><div class="prompt-label">Gecombineerd JFE voorstel<span class="copy-btn" onclick="copyPrompt(this)">Kopieer</span></div><div class="prompt-text">"Schrijf een gecombineerd sponsordossier voor JFE Horeca Breda: Gastrobar de Markt, Holy Moly, Spinola en De Huiskamer. Totaal bereik: [X] bezoekers per maand. Maak pakketten waarbij bedrijven zichtbaar zijn bij alle 4 locaties. Professioneel en overtuigend."</div></div>
+          </div>
+        </div>
+        <div class="loc-panel" id="loc-s-huiskamer">
+          <div class="prompts-grid">
+            <div class="prompt-card"><div class="prompt-label">Event sponsoring groot terras<span class="copy-btn" onclick="copyPrompt(this)">Kopieer</span></div><div class="prompt-text">"Schrijf een sponsorvoorstel voor De Huiskamer: gratis evenementen op ons terras van 700 stoelen. Sponsor krijgt: naamsvermelding, logo op materialen, aanwezigheid bij [X] bezoekers per event. Toon: zakelijk maar warm en community-gericht."</div></div>
+            <div class="prompt-card"><div class="prompt-label">Terras reservering grote groep<span class="copy-btn" onclick="copyPrompt(this)">Kopieer</span></div><div class="prompt-text">"Maak een offerte voor een grote groep op het terras van De Huiskamer. Groep: [X] personen. Gewenste datum: [datum]. Inclusief: gereserveerde plaatsen, [arrangement]. Toon: gastvrij en flexibel. Benadruk onze capaciteit en de sfeer."</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- HR -->
+    <div class="tab-panel" id="tab-hr">
+      <div class="role-box">
+        <div class="role-header">
+          <div class="role-emoji">👥</div>
+          <div><div class="role-name">HR</div><div class="role-sub">Werving · Onboarding · Beleid · Teamcommunicatie · Handboeken</div></div>
+        </div>
+        <div class="two-col">
+          <div>
+            <div class="col-title">Direct starten — dit doe je deze week</div>
+            <ul class="check-list">
+              <li>Vacatureteksten schrijven per locatie en functie in 5 minuten</li>
+              <li>Onboarding documenten en checklists per rol aanmaken</li>
+              <li>Functiebeschrijvingen voor alle JFE functies uitschrijven</li>
+              <li>Interne nieuwsbrieven en teammededelingen opstellen</li>
+              <li>Antwoorden op sollicitanten — professioneel en snel</li>
+              <li>Exitgesprekken samenvatten om patronen te zien</li>
+            </ul>
+          </div>
+          <div>
+            <div class="col-title">Over 6–12 maanden — zo ziet jouw werk eruit</div>
+            <ul class="check-list">
+              <li>Volledig HR-handboek per locatie, door Claude opgesteld</li>
+              <li>Onboarding voor nieuwe medewerkers is gestandaardiseerd</li>
+              <li>Minder verloop doordat kennis geborgd is in documenten</li>
+              <li>Nieuwe medewerkers werken 2x sneller in door betere begeleiding</li>
+              <li>Jij focust op mensen en cultuur — administratie gaat automatisch</li>
+              <li>JFE staat bekend als beste werkgever in de Bredase horeca</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="role-box">
+        <div class="col-title" style="margin-bottom:20px">HR Prompts per locatie en situatie</div>
+        <div class="loc-tabs">
+          <div class="loc-tab active" onclick="switchLoc(this,'h-werving')">Werving</div>
+          <div class="loc-tab" onclick="switchLoc(this,'h-onboarding')">Onboarding</div>
+          <div class="loc-tab" onclick="switchLoc(this,'h-communicatie')">Communicatie</div>
+        </div>
+        <div class="loc-panel active" id="loc-h-werving">
+          <div class="prompts-grid">
+            <div class="prompt-card"><div class="prompt-label">Vacature horecamedewerker<span class="copy-btn" onclick="copyPrompt(this)">Kopieer</span></div><div class="prompt-text">"Schrijf een vacaturetekst voor een parttime horecamedewerker bediening bij [locatienaam] in Breda. Toon: enthousiast en uitnodigend. Noem: flexibele werkdagen, gezellig team, Bredase locatie, doorgroeimogelijkheden bij JFE Horeca. Max 250 woorden."</div></div>
+            <div class="prompt-card"><div class="prompt-label">Vacature barmedewerker Holy Moly<span class="copy-btn" onclick="copyPrompt(this)">Kopieer</span></div><div class="prompt-text">"Schrijf een vacature voor een barmedewerker bij Holy Moly (comedy en entertainment, Breda). Benadruk de unieke sfeer: geen gewone kroeg maar een entertainmentlocatie. Leeftijdsgroep collega's: 20-35. Toon: energiek en fun. Voeg door-groeimogelijkheden toe."</div></div>
+            <div class="prompt-card"><div class="prompt-label">Sollicitatiebevestiging<span class="copy-btn" onclick="copyPrompt(this)">Kopieer</span></div><div class="prompt-text">"Schrijf een bevestigingsmail voor een ontvangen sollicitatie bij JFE Horeca. Naam kandidaat: [naam]. Functie: [functie]. Toon: warm en professioneel. Geef aan wanneer ze iets horen. Max 100 woorden. Onderteken namens [naam HR-medewerker]."</div></div>
+          </div>
+        </div>
+        <div class="loc-panel" id="loc-h-onboarding">
+          <div class="prompts-grid">
+            <div class="prompt-card"><div class="prompt-label">Onboarding checklist nieuw personeel<span class="copy-btn" onclick="copyPrompt(this)">Kopieer</span></div><div class="prompt-text">"Maak een onboarding checklist voor nieuwe medewerkers bij [locatienaam] JFE Horeca. Verdeel in: dag 1, week 1, maand 1. Praktisch en vriendelijk van toon. Noem: rondleiding, collega's leren kennen, systemen, huisregels, eerste evaluatie."</div></div>
+            <div class="prompt-card"><div class="prompt-label">Welkomstbrief nieuwe medewerker<span class="copy-btn" onclick="copyPrompt(this)">Kopieer</span></div><div class="prompt-text">"Schrijf een persoonlijke welkomstbrief voor een nieuwe medewerker bij JFE Horeca. Naam: [naam]. Locatie: [locatie]. Startdatum: [datum]. Toon: warm en enthousiast. Maak ze blij met hun keuze. Vertel kort wat ze de eerste dag kunnen verwachten."</div></div>
+          </div>
+        </div>
+        <div class="loc-panel" id="loc-h-communicatie">
+          <div class="prompts-grid">
+            <div class="prompt-card"><div class="prompt-label">Interne mededeling teamwijziging<span class="copy-btn" onclick="copyPrompt(this)">Kopieer</span></div><div class="prompt-text">"Schrijf een interne mededeling voor het team van [locatie] over [wijziging: nieuwe collega / roosterwijziging / aanpassing werkwijze]. Toon: helder en positief. Max 120 woorden. Zorg dat iedereen weet wat er verandert en waarom."</div></div>
+            <div class="prompt-card"><div class="prompt-label">Team compliment bericht<span class="copy-btn" onclick="copyPrompt(this)">Kopieer</span></div><div class="prompt-text">"Schrijf een motiverend teamberichtje voor het personeel van [locatie] na een drukke periode / geslaagd event / positieve reviews. Toon: oprecht dankbaar en energiend. Max 80 woorden. Noem specifiek wat ze goed deden: [beschrijf prestatie]."</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- EVENT MANAGER -->
+    <div class="tab-panel" id="tab-events">
+      <div class="role-box">
+        <div class="role-header">
+          <div class="role-emoji">🎭</div>
+          <div><div class="role-name">Event Manager</div><div class="role-sub">Draaiboeken · Briefings · After-event rapporten · Coördinatie</div></div>
+        </div>
+        <div class="two-col">
+          <div>
+            <div class="col-title">Direct starten — dit doe je deze week</div>
+            <ul class="check-list">
+              <li>Volledig draaiboek voor elk event in 10 minuten klaar</li>
+              <li>Personeelsbriefings per event — duidelijk en compleet</li>
+              <li>After-event rapporten op basis van jouw ruwe notities</li>
+              <li>Checklists voor opbouw en afbouw per locatie aanmaken</li>
+              <li>Leverancierscontact e-mails opstellen</li>
+              <li>Evaluatieformulieren voor gasten en personeel</li>
+            </ul>
+          </div>
+          <div>
+            <div class="col-title">Over 6–12 maanden — zo ziet jouw werk eruit</div>
+            <ul class="check-list">
+              <li>Na elk event: volledig rapport in 5 minuten klaar</li>
+              <li>Draaiboeken zijn gestandaardiseerd per eventtype en locatie</li>
+              <li>50 events terugkijken: verbeterpunten worden automatisch zichtbaar</li>
+              <li>Nieuwe event managers werken sneller in dankzij de kennisbank</li>
+              <li>Jij focust op kwaliteit en klantbeleving — papierwerk gaat sneller</li>
+              <li>Elke event wordt beter dan de vorige omdat lessen worden bijgehouden</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="role-box">
+        <div class="col-title" style="margin-bottom:20px">Event prompts per locatie</div>
+        <div class="loc-tabs">
+          <div class="loc-tab active" onclick="switchLoc(this,'e-markt')">Gastrobar de Markt</div>
+          <div class="loc-tab" onclick="switchLoc(this,'e-holy')">Holy Moly</div>
+          <div class="loc-tab" onclick="switchLoc(this,'e-spinola')">Spinola</div>
+          <div class="loc-tab" onclick="switchLoc(this,'e-huiskamer')">De Huiskamer</div>
+        </div>
+        <div class="loc-panel active" id="loc-e-markt">
+          <div class="prompts-grid">
+            <div class="prompt-card"><div class="prompt-label">Draaiboek terras event<span class="copy-btn" onclick="copyPrompt(this)">Kopieer</span></div><div class="prompt-text">"Maak een draaiboek voor een terras event bij Gastrobar de Markt op [datum]. Verwachte bezoekers: [X]. Tijdlijn: opbouw vanaf [tijd], openingstijd [tijd], sluitingstijd [tijd]. Inclusief: taakverdeling bediening, bar, beveiliging, muziek. Compact op 1 A4."</div></div>
+            <div class="prompt-card"><div class="prompt-label">After-event rapport<span class="copy-btn" onclick="copyPrompt(this)">Kopieer</span></div><div class="prompt-text">"Hier zijn mijn ruwe notities van het event gisteravond bij De Markt: [plak notities]. Maak een professioneel after-event rapport met: bezetting, omzet, wat goed ging, verbeterpunten, actiepunten voor volgend keer. Compact en overzichtelijk."</div></div>
+          </div>
+        </div>
+        <div class="loc-panel" id="loc-e-holy">
+          <div class="prompts-grid">
+            <div class="prompt-card"><div class="prompt-label">Comedy show draaiboek<span class="copy-btn" onclick="copyPrompt(this)">Kopieer</span></div><div class="prompt-text">"Maak een draaiboek voor een comedy show bij Holy Moly op [datum]. Comedian: [naam]. Zaal open: [tijd], show start: [tijd], einde: [tijd]. Inclusief: geluid/licht briefing, taakverdeling personeel, plan als comediam te laat is, nadrink arrangement."</div></div>
+            <div class="prompt-card"><div class="prompt-label">Personeelsbriefing show-avond<span class="copy-btn" onclick="copyPrompt(this)">Kopieer</span></div><div class="prompt-text">"Schrijf een korte briefing voor het personeel van Holy Moly voor de show op [datum]. Max 1 A4. Inhoud: tijden, taakverdeling, aandachtspunten (bijv. volle zaal, speciale gasten), noodcontact, afspraken na show. Duidelijk en to-the-point."</div></div>
+          </div>
+        </div>
+        <div class="loc-panel" id="loc-e-spinola">
+          <div class="prompts-grid">
+            <div class="prompt-card"><div class="prompt-label">Besloten feest draaiboek<span class="copy-btn" onclick="copyPrompt(this)">Kopieer</span></div><div class="prompt-text">"Maak een professioneel draaiboek voor een besloten feest op Spinola. Klant: [naam]. Datum: [datum]. Gasten: [X] personen. Tijdlijn van opbouw tot afbouw. Inclusief: ontvangst, catering momenten, muziekwensen [dj naam], speciale wensen klant: [beschrijf]."</div></div>
+            <div class="prompt-card"><div class="prompt-label">Klantbevestiging event details<span class="copy-btn" onclick="copyPrompt(this)">Kopieer</span></div><div class="prompt-text">"Schrijf een bevestigingsmail aan de klant voor hun event op Spinola. Herhaal alle afgesproken details: datum, tijden, aantallen, menu, bijzonderheden. Toon: professioneel en zorgzaam. Vraag om bevestiging en noem de contactpersoon bij vragen."</div></div>
+          </div>
+        </div>
+        <div class="loc-panel" id="loc-e-huiskamer">
+          <div class="prompts-grid">
+            <div class="prompt-card"><div class="prompt-label">Gratis event draaiboek (groot)<span class="copy-btn" onclick="copyPrompt(this)">Kopieer</span></div><div class="prompt-text">"Maak een draaiboek voor een gratis buitenevent bij De Huiskamer. Verwachte bezoekers: [X]. Terras 700 stoelen. Tijdlijn: opbouw [tijd], start [tijd], einde [tijd]. Inclusief: weersplan bij regen, taakverdeling groot personeel, EHBO punt, communicatie bezoekers."</div></div>
+            <div class="prompt-card"><div class="prompt-label">Roosteradvies groot event<span class="copy-btn" onclick="copyPrompt(this)">Kopieer</span></div><div class="prompt-text">"We organiseren een gratis event bij De Huiskamer op [datum]. Verwachte bezoekers: [X]. Weersverwachting: [beschrijf]. Geef een concreet roosteradvies: hoeveel bediening, bar, keuken en beveiliging per dagdeel. Onderbouw kort je keuzes."</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PLANNER -->
+    <div class="tab-panel" id="tab-planner">
+      <div class="role-box">
+        <div class="role-header">
+          <div class="role-emoji">📅</div>
+          <div><div class="role-name">Planner</div><div class="role-sub">Roosters · Content kalenders · Weerdata · Procescoördinatie</div></div>
+        </div>
+        <div class="two-col">
+          <div>
+            <div class="col-title">Direct starten — dit doe je deze week</div>
+            <ul class="check-list">
+              <li>Content kalender voor heel kwartaal in 30 minuten klaar</li>
+              <li>Roosteradvies per dag op basis van weersverwachting terras</li>
+              <li>Maandplanning per afdeling in overzichtelijke tabel</li>
+              <li>Checklists per locatie en per eventtype aanmaken</li>
+              <li>Vergaderagenda's en notulen opstellen</li>
+              <li>Taken verdelen tussen locaties en teamleden</li>
+            </ul>
+          </div>
+          <div>
+            <div class="col-title">Over 6–12 maanden — zo ziet jouw werk eruit</div>
+            <ul class="check-list">
+              <li>Weerdata wordt automatisch omgezet naar roosteradvies elke maandag</li>
+              <li>Content kalenders voor alle 4 locaties lopen altijd 4 weken voor</li>
+              <li>Bezettingspatronen worden herkend — planning wordt slimmer</li>
+              <li>Handmatige planningsklussen zijn met 60% gereduceerd</li>
+              <li>Jij overziet alle 4 locaties tegelijk zonder chaos</li>
+              <li>Processen zijn gedocumenteerd, overdracht gaat soepeler</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="role-box">
+        <div class="col-title" style="margin-bottom:20px">Planner prompts — direct gebruiken</div>
+        <div class="prompts-grid">
+          <div class="prompt-card"><div class="prompt-label">Kwartaal content kalender — alle locaties<span class="copy-btn" onclick="copyPrompt(this)">Kopieer</span></div><div class="prompt-text">"Maak een content kalender voor Q[X] voor onze 4 JFE locaties in Breda: Gastrobar de Markt, Holy Moly, Spinola en De Huiskamer. Per week 2 posts per locatie. Verwerk: seizoensthema's, evenementen [noem events], nationale feestdagen. Presenteer als overzichtelijke tabel."</div></div>
+          <div class="prompt-card"><div class="prompt-label">Maandplanning team<span class="copy-btn" onclick="copyPrompt(this)">Kopieer</span></div><div class="prompt-text">"Maak een maandplanning voor [maand] voor het JFE Horeca team. Verdeel taken per afdeling: marketing, sales, HR, events. Format: tabel met week 1-4, afdeling en concrete taak. Verwerk deze deadlines: [noem deadlines]. Overzichtelijk op 1 pagina."</div></div>
+          <div class="prompt-card"><div class="prompt-label">Weerrooster handmatig<span class="copy-btn" onclick="copyPrompt(this)">Kopieer</span></div><div class="prompt-text">"Weersverwachting komend weekend: zaterdag [X] graden [zonnig/bewolkt/regen], zondag [X] graden [beschrijf]. Terras De Huiskamer 700 stoelen. Geef een roosteradvies: hoeveel bediening, bar en keuken per dagdeel 11-15u, 15-19u en 19-23u. Historisch: bij 22°C+ zien we 85% bezetting."</div></div>
+          <div class="prompt-card"><div class="prompt-label">Vergadering notulen samenvatten<span class="copy-btn" onclick="copyPrompt(this)">Kopieer</span></div><div class="prompt-text">"Hier zijn mijn ruwe aantekeningen van de teamvergadering van [datum]: [plak aantekeningen]. Maak er gestructureerde notulen van met: aanwezigen, besproken punten, genomen besluiten en actiepunten met naam en deadline. Overzichtelijk en professioneel."</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════ -->
+<!-- PAGE: STARTEN -->
+<!-- ═══════════════════════════════════════════ -->
+<div class="page" id="page-starten">
+  <div style="height:72px"></div>
+  <div class="section-pad reveal">
+    <div class="section-tag">Hoe begin je</div>
+    <h2 class="section-title">In <span class="accent">3 stappen</span><br>aan de slag</h2>
+    <p class="section-desc">Geen technische kennis nodig. Als je WhatsApp kunt gebruiken, kun jij ook Claude gebruiken. Het duurt 15 minuten om klaar te zijn.</p>
+  </div>
+
+  <div style="padding:0 48px 60px">
+    <div class="steps-grid reveal">
+      <div class="step-card">
+        <div class="step-bg-num">01</div>
+        <div class="step-badge">1</div>
+        <div class="step-title">Account aanmaken</div>
+        <div class="step-desc">Ga naar <strong style="color:var(--mint)">claude.ai</strong> op je computer of telefoon. Klik op "Sign up" en maak een gratis account met je e-mailadres. Download daarna de Claude app in de App Store of Google Play — handig voor onderweg.<br><br>Dat is het. Je bent klaar om te starten.</div>
+        <a href="https://claude.ai" target="_blank" class="step-action">Open claude.ai →</a>
+      </div>
+      <div class="step-card">
+        <div class="step-bg-num">02</div>
+        <div class="step-badge">2</div>
+        <div class="step-title">Vertel wie je bent</div>
+        <div class="step-desc">Begin je eerste gesprek met een korte introductie over wie je bent en voor welke JFE locatie je werkt. Claude onthoudt dit en geeft daarna altijd antwoorden die passen bij jouw situatie.<br><br>Je kunt dit ook één keer instellen via <strong style="color:var(--mint)">Instellingen → Gebruikersvoorkeuren</strong> — dan hoef je het nooit meer te typen.</div>
+        <button class="step-action" onclick="document.getElementById('instrBox').classList.toggle('show')">Zie voorbeeldinstructie →</button>
+      </div>
+      <div class="step-card">
+        <div class="step-bg-num">03</div>
+        <div class="step-badge">3</div>
+        <div class="step-title">Eerste taak uitvoeren</div>
+        <div class="step-desc">Vraag Claude iets wat je normaal een uur kost. Een social post, een e-mail, een draaiboek. Kijk hoe snel het gaat.<br><br>Niet tevreden met het resultaat? Zeg gewoon: <em style="color:var(--mint)">"Maak het korter"</em> of <em style="color:var(--mint)">"Gebruik een grappigere toon"</em>. Claude past het direct aan. Na een paar keer weet je precies hoe het werkt.</div>
+        <button class="step-action" onclick="showPage('rollen')">Zie voorbeeldprompts →</button>
+      </div>
+    </div>
+
+    <div class="instruction-box" id="instrBox">
+      <div class="inst-title">KOPIEER DIT ALS JOUW PERSOONLIJKE INSTRUCTIE</div>
+      <div class="inst-text">"Ik werk bij JFE Horeca in Breda. We hebben 4 locaties: Gastrobar de Markt (grand café met groot terras), Holy Moly (entertainment en comedy club), Spinola (exclusieve event locatie voor besloten feesten) en De Huiskamer (groot terras 700 stoelen met gratis evenementen). Mijn rol is [VUL JOUW FUNCTIE IN]. Schrijf altijd in het Nederlands. Toon is warm, professioneel en Bredas trots. Doelgroep is 25-50 jaar."</div>
+    </div>
+
+    <!-- Tips -->
+    <div style="margin-top:48px">
+      <h3 style="font-family:'Space Mono',monospace;font-size:18px;font-weight:700;margin-bottom:24px">Gouden regels voor het beste resultaat</h3>
+      <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:16px">
+        <div class="info-box"><span class="info-icon">🎯</span><div><strong style="color:var(--white)">Wees specifiek.</strong> <span style="color:var(--gray)">Hoe meer details je geeft, hoe beter het resultaat. Noem de locatie, doelgroep, toon en lengte.</span></div></div>
+        <div class="info-box"><span class="info-icon">🔄</span><div><strong style="color:var(--white)">Niet tevreden? Verfijn het.</strong> <span style="color:var(--gray)">Zeg gewoon wat er anders moet: "Maak het korter / formeler / grappiger / in bullets."</span></div></div>
+        <div class="info-box"><span class="info-icon">📎</span><div><strong style="color:var(--white)">Upload bestanden.</strong> <span style="color:var(--gray)">Je kunt Word, PDF, Excel en foto's uploaden. Claude leest ze en geeft antwoorden op basis van jouw documenten.</span></div></div>
+        <div class="info-box"><span class="info-icon">💾</span><div><strong style="color:var(--white)">Sla goede prompts op.</strong> <span style="color:var(--gray)">Maak een Google Doc met je beste prompts. Zo hoef je nooit opnieuw na te denken over hoe je iets vraagt.</span></div></div>
+        <div class="info-box"><span class="info-icon">📍</span><div><strong style="color:var(--white)">Begin altijd met context.</strong> <span style="color:var(--gray)">Vertel voor welke JFE locatie je werkt. Claude geeft dan altijd locatiespecifieke antwoorden.</span></div></div>
+        <div class="info-box"><span class="info-icon">✅</span><div><strong style="color:var(--white)">Maak altijd de eindcheck zelf.</strong> <span style="color:var(--gray)">Claude maakt het concept, jij geeft het de laatste aanraking. Jij blijft de expert van jouw werk.</span></div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FAQ -->
+  <div class="section-pad reveal" style="padding-bottom:40px">
+    <div class="section-tag">Veelgestelde vragen</div>
+    <h2 class="section-title">Vragen?<br><span class="accent">Wij hebben antwoorden.</span></h2>
+  </div>
+  <div style="padding:0 48px 100px">
+    <div class="faq-grid reveal">
+      <div class="faq-item" onclick="toggleFaq(this)"><div class="faq-q">Is Claude hetzelfde als ChatGPT?<span class="faq-toggle">+</span></div><div class="faq-a">ChatGPT en Claude zijn allebei AI-assistenten, maar van verschillende bedrijven. Claude is gemaakt door Anthropic en staat bekend om nauwkeurigheid en veiligheid. Voor professioneel gebruik in de horeca is Claude vaak beter geschikt — het begrijpt langere teksten en geeft zorgvuldigere antwoorden.</div></div>
+      <div class="faq-item" onclick="toggleFaq(this)"><div class="faq-q">Vervangt Claude mijn baan?<span class="faq-toggle">+</span></div><div class="faq-a">Nee. Claude vervangt geen mensen — het versterkt ze. Jij blijft degene die beslissingen neemt, klantcontact heeft en de kwaliteit bewaakt. Claude doet het schrijfwerk en de analyse sneller zodat jij je kunt focussen op wat écht telt: de gasten en het team.</div></div>
+      <div class="faq-item" onclick="toggleFaq(this)"><div class="faq-q">Wat als het resultaat niet goed is?<span class="faq-toggle">+</span></div><div class="faq-a">Zeg het gewoon in gewone taal: "Maak het korter", "Gebruik een grappigere toon" of "Probeer het opnieuw maar nu formeler". Claude past zich direct aan. Na een paar keer gebruik leer je precies hoe je het beste resultaat krijgt voor jouw situatie.</div></div>
+      <div class="faq-item" onclick="toggleFaq(this)"><div class="faq-q">Hoeveel tijd kost het om te leren?<span class="faq-toggle">+</span></div><div class="faq-a">De basis leer je in 15 minuten. Na een week gebruik ben je al merkbaar sneller. Na een maand weet je precies welke prompts voor jouw rol het beste werken. Er is geen cursus nodig — je leert het gewoon door het te doen.</div></div>
+      <div class="faq-item" onclick="toggleFaq(this)"><div class="faq-q">Kan ik bestanden uploaden?<span class="faq-toggle">+</span></div><div class="faq-a">Ja! Je kunt Word documenten, PDFs, Excel sheets en foto's uploaden. Claude leest ze en geeft antwoorden op basis van jouw specifieke bestanden. Handig voor het analyseren van kassarapportages, reviews of het aanpassen van bestaande documenten.</div></div>
+      <div class="faq-item" onclick="toggleFaq(this)"><div class="faq-q">Werkt het ook op mijn telefoon?<span class="faq-toggle">+</span></div><div class="faq-a">Ja, download de Claude app in de App Store (iPhone) of Google Play (Android). Handig voor als je even snel een post wil schrijven, een e-mail wil versturen of een vraag hebt tijdens een drukke shift. Werkt precies hetzelfde als op de computer.</div></div>
+      <div class="faq-item" onclick="toggleFaq(this)"><div class="faq-q">Is mijn informatie veilig bij Claude?<span class="faq-toggle">+</span></div><div class="faq-a">Claude gebruikt jouw gesprekken niet om anderen te helpen. Zet geen uiterst gevoelige informatie zoals wachtwoorden of pincodes in Claude. Gewone werkzaken zoals teksten schrijven, planningen maken en documenten opstellen zijn prima.</div></div>
+      <div class="faq-item" onclick="toggleFaq(this)"><div class="faq-q">Wat kost het?<span class="faq-toggle">+</span></div><div class="faq-a">De gratis versie is al heel krachtig en genoeg om te starten. Claude Pro kost €20 per maand per persoon en geeft onbeperkt gebruik, geheugen tussen gesprekken en meer mogelijkheden. JFE Horeca beslist welk plan het beste past bij jouw rol.</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════ -->
+<!-- PAGE: ROADMAP -->
+<!-- ═══════════════════════════════════════════ -->
+<div class="page" id="page-roadmap">
+  <div style="height:72px"></div>
+  <div class="section-pad reveal">
+    <div class="section-tag">De 5 niveaus</div>
+    <h2 class="section-title">Van beginner naar<br><span class="accent">marktleider</span></h2>
+    <p class="section-desc">Dit is jouw routekaart voor de komende 12 maanden. Elk niveau bouwt voort op het vorige. Klik op een niveau voor meer detail.</p>
+  </div>
+
+  <div style="padding:0 48px 60px">
+    <!-- ROADMAP PHASES -->
+    <div class="roadmap-grid reveal">
+      <div class="rm-phase active" onclick="showRmDetail(1)">
+        <div class="rm-num">01</div>
+        <div class="rm-period">Week 1–2</div>
+        <div class="rm-title">Fundamenten</div>
+        <ul class="rm-items">
+          <li>Account aanmaken</li>
+          <li>Templates uploaden</li>
+          <li>Instructies instellen</li>
+          <li>Eerste taken uitvoeren</li>
+        </ul>
+      </div>
+      <div class="rm-phase" onclick="showRmDetail(2)">
+        <div class="rm-num">02</div>
+        <div class="rm-period">Maand 1–2</div>
+        <div class="rm-title">Slimmer werken</div>
+        <ul class="rm-items">
+          <li>Promptbibliotheek</li>
+          <li>Kennisbank opbouwen</li>
+          <li>Weerrooster handmatig</li>
+          <li>Vaste templates</li>
+        </ul>
+      </div>
+      <div class="rm-phase" onclick="showRmDetail(3)">
+        <div class="rm-num">03</div>
+        <div class="rm-period">Maand 2–4</div>
+        <div class="rm-title">Automatiseren</div>
+        <ul class="rm-items">
+          <li>Claude Cowork</li>
+          <li>Weerrooster automatisch</li>
+          <li>No-code koppelingen</li>
+          <li>Event rapport flow</li>
+        </ul>
+      </div>
+      <div class="rm-phase" onclick="showRmDetail(4)">
+        <div class="rm-num">04</div>
+        <div class="rm-period">Maand 4–8</div>
+        <div class="rm-title">Datagedreven</div>
+        <ul class="rm-items">
+          <li>Kassadata analyse</li>
+          <li>Review intelligence</li>
+          <li>Bezettingspatronen</li>
+          <li>Prijsstrategie</li>
+        </ul>
+      </div>
+      <div class="rm-phase" onclick="showRmDetail(5)">
+        <div class="rm-num">05</div>
+        <div class="rm-period">Maand 8–12</div>
+        <div class="rm-title">AI-strategie</div>
+        <ul class="rm-items">
+          <li>Nieuwe inkomsten</li>
+          <li>Cross-locatie synergie</li>
+          <li>Concurrentiemonitor</li>
+          <li>Marktleider Breda</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- ROADMAP DETAILS -->
+    <div class="rm-detail active" id="rm-detail-1">
+      <h3 style="font-family:'Space Mono',monospace;font-size:20px;font-weight:700;margin-bottom:6px">Niveau 1 — Fundamenten <span style="color:var(--mint);font-size:14px">Week 1-2</span></h3>
+      <p style="color:var(--gray);font-size:14px;margin-bottom:24px">Het juiste fundament bepaalt alles. Begin hier — sla dit niveau niet over.</p>
+      <div class="rm-detail-grid">
+        <div class="rm-detail-col"><h4>Wat je doet</h4><ul><li>Account aanmaken via claude.ai voor heel team</li><li>App downloaden op telefoon en computer</li><li>Persoonlijke instructie instellen per teamlid</li><li>Huisstijl en templates uploaden in Claude</li><li>Locatieprofielen in Google Drive zetten</li></ul></div>
+        <div class="rm-detail-col"><h4>Eerste resultaten</h4><ul><li>Marketing: 5 social posts voor 2 weken</li><li>Sales: eerste offerte via Claude</li><li>HR: vacaturetekst klaar in 5 minuten</li><li>Events: draaiboek aankomend event</li><li>Planner: content kalender komende maand</li></ul></div>
+        <div class="rm-detail-col"><h4>Na dit niveau</h4><ul><li>Heel team is actief en enthousiast</li><li>Eerste tijdsbesparing direct zichtbaar</li><li>Claude kent jullie toon en locaties</li><li>Iedereen ziet het werkt — adoptie gaat snel</li><li>Klaar voor niveau 2</li></ul></div>
+      </div>
+    </div>
+    <div class="rm-detail" id="rm-detail-2">
+      <h3 style="font-family:'Space Mono',monospace;font-size:20px;font-weight:700;margin-bottom:6px">Niveau 2 — Slimmer werken <span style="color:var(--mint);font-size:14px">Maand 1-2</span></h3>
+      <p style="color:var(--gray);font-size:14px;margin-bottom:24px">Van experimenteren naar systematiseren. Elke rol bouwt vaste routines op.</p>
+      <div class="rm-detail-grid">
+        <div class="rm-detail-col"><h4>Wat je doet</h4><ul><li>Promptbibliotheek per rol in Google Drive</li><li>Kennisbank document schrijven over JFE</li><li>Eerste roosteradvies op basis van weerdata</li><li>Content kalender kwartalen vooruit plannen</li><li>Templates standaardiseren per taaktype</li></ul></div>
+        <div class="rm-detail-col"><h4>Resultaten dit niveau</h4><ul><li>30% minder tijd kwijt aan schrijfwerk</li><li>Consistente kwaliteit over alle locaties</li><li>Eerste weergebaseerde roosters getest</li><li>Kennisbank gevuld met JFE specifieke info</li><li>Team werkt sneller en zekerder</li></ul></div>
+        <div class="rm-detail-col"><h4>Na dit niveau</h4><ul><li>Iedereen heeft eigen promptbibliotheek</li><li>Claude kent JFE door en door</li><li>Tijdsbesparing is structureel geworden</li><li>Klaar voor eerste automatiseringen</li><li>Concurrentie begint achter te lopen</li></ul></div>
+      </div>
+    </div>
+    <div class="rm-detail" id="rm-detail-3">
+      <h3 style="font-family:'Space Mono',monospace;font-size:20px;font-weight:700;margin-bottom:6px">Niveau 3 — Automatiseren <span style="color:var(--mint);font-size:14px">Maand 2-4</span></h3>
+      <p style="color:var(--gray);font-size:14px;margin-bottom:24px">Claude werkt ook als jij slaapt. Geen code nodig — alles via Make.com.</p>
+      <div class="rm-detail-grid">
+        <div class="rm-detail-col"><h4>Wat je doet</h4><ul><li>Claude Cowork installeren op planner PC</li><li>Weerdata automatisch ophalen via API</li><li>After-event rapport flow instellen</li><li>Offerte aanvraag automatiseren via formulier</li><li>Make.com koppeling zonder programmeren</li></ul></div>
+        <div class="rm-detail-col"><h4>Resultaten dit niveau</h4><ul><li>Weerrooster staat elke maandag automatisch klaar</li><li>After-event rapport in 5 minuten na elk event</li><li>Offerteproces 80% sneller</li><li>Mappen en bestanden automatisch georganiseerd</li><li>Uren per week teruggewonnen</li></ul></div>
+        <div class="rm-detail-col"><h4>Na dit niveau</h4><ul><li>Routinetaken lopen automatisch</li><li>Team focust op wat echt waarde toevoegt</li><li>Alle 4 locaties werken als één geoliede machine</li><li>Klaar voor data-analyse in niveau 4</li><li>JFE werkt slimmer dan elke concurrent</li></ul></div>
+      </div>
+    </div>
+    <div class="rm-detail" id="rm-detail-4">
+      <h3 style="font-family:'Space Mono',monospace;font-size:20px;font-weight:700;margin-bottom:6px">Niveau 4 — Datagedreven <span style="color:var(--mint);font-size:14px">Maand 4-8</span></h3>
+      <p style="color:var(--gray);font-size:14px;margin-bottom:24px">Claude gaat van uitvoerder naar adviseur. Beslissingen op basis van echte data.</p>
+      <div class="rm-detail-grid">
+        <div class="rm-detail-col"><h4>Wat je doet</h4><ul><li>Kassaexport wekelijks in Claude analyseren</li><li>Reviews maandelijks laten analyseren</li><li>Bezettingspatronen per seizoen bijhouden</li><li>Weerdata combineren met omzetdata</li><li>Prijsstrategie laten adviseren door Claude</li></ul></div>
+        <div class="rm-detail-col"><h4>Resultaten dit niveau</h4><ul><li>Inzicht in beste en slechtste dagdelen</li><li>Review-patronen zichtbaar en oplosbaar</li><li>Slimmere inkoop op basis van bezetting</li><li>Dynamische prijsstrategie voor drukke periodes</li><li>Maandelijks omzetrapport automatisch klaar</li></ul></div>
+        <div class="rm-detail-col"><h4>Na dit niveau</h4><ul><li>Betere beslissingen met minder buikgevoel</li><li>Omzet groeit door slimmere planning</li><li>Reviews worden zichtbaar beter</li><li>Klaar voor strategisch niveau 5</li><li>JFE is het slimste horecabedrijf van Breda</li></ul></div>
+      </div>
+    </div>
+    <div class="rm-detail" id="rm-detail-5">
+      <h3 style="font-family:'Space Mono',monospace;font-size:20px;font-weight:700;margin-bottom:6px">Niveau 5 — AI-strategie <span style="color:var(--mint);font-size:14px">Maand 8-12</span></h3>
+      <p style="color:var(--gray);font-size:14px;margin-bottom:24px">Claude als strategisch instrument. Nieuwe inkomstenstromen, sterkere positionering, marktleider.</p>
+      <div class="rm-detail-grid">
+        <div class="rm-detail-col"><h4>Wat je doet</h4><ul><li>Nieuwe inkomstenstromen laten bedenken</li><li>Cross-locatie synergie maximaliseren</li><li>Concurrenten monitoren en analyseren</li><li>Grote sponsordossiers voor JFE totaal</li><li>Claude als vaste strategisch sparringpartner</li></ul></div>
+        <div class="rm-detail-col"><h4>Resultaten dit niveau</h4><ul><li>Nieuwe businessmodellen die aansluiten bij JFE</li><li>4 locaties die elkaar versterken als ecosysteem</li><li>Sponsoring op grotere schaal met hogere waarde</li><li>Strategische beslissingen sneller en beter</li><li>Zichtbare voorsprong op de concurrentie</li></ul></div>
+        <div class="rm-detail-col"><h4>Na dit niveau</h4><ul><li>JFE is het meest complete horecamerk van Breda</li><li>AI zit verweven in alle processen</li><li>Team werkt efficiënter dan ooit</li><li>Concurrenten lopen structureel achter</li><li>Klaar voor de volgende groeifase</li></ul></div>
+      </div>
+    </div>
+
+    <!-- WEATHER CALCULATOR -->
+    <div style="margin-top:48px">
+      <div class="section-tag" style="margin-bottom:16px">Interactief</div>
+      <div class="weather-calc reveal">
+        <div class="weather-title">🌤 Weerrooster Calculator</div>
+        <div class="weather-sub">Vul de weersverwachting in en bereken direct hoeveel personeel je nodig hebt op het terras van De Huiskamer (700 stoelen).</div>
+
+        <div class="weather-controls">
+          <div class="control-group">
+            <label>TEMPERATUUR</label>
+            <div class="slider-wrap">
+              <input type="range" min="5" max="35" value="20" class="weather-slider" id="tempSlider" oninput="updateSlider()">
+              <span class="slider-val" id="tempVal">20°C</span>
+            </div>
+          </div>
+          <div class="control-group">
+            <label>VERWACHTE BEZOEKERS (indicatie)</label>
+            <div class="slider-wrap">
+              <input type="range" min="50" max="700" value="350" step="50" class="weather-slider" id="bezSlider" oninput="updateSlider()">
+              <span class="slider-val" id="bezVal">350</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="control-group" style="margin-bottom:24px">
+          <label>WEERSTYPE</label>
+          <div class="weather-toggles">
+            <div class="weather-toggle active" onclick="setWeather(this,'zonnig')">☀️ Zonnig</div>
+            <div class="weather-toggle" onclick="setWeather(this,'bewolkt')">⛅ Bewolkt</div>
+            <div class="weather-toggle" onclick="setWeather(this,'regen')">🌧 Regen</div>
+            <div class="weather-toggle" onclick="setWeather(this,'onweer')">⛈ Onweer</div>
+          </div>
+        </div>
+
+        <button class="calc-btn" onclick="calculateRoster()">Bereken roosteradvies →</button>
+
+        <div class="weather-result" id="weatherResult">
+          <div class="result-header">
+            <div class="result-weather-icon" id="resultIcon">☀️</div>
+            <div><div class="result-title" id="resultTitle">Zonnige dag</div><div class="result-sub" id="resultSub">Hoge bezetting verwacht</div></div>
+          </div>
+          <div class="result-grid">
+            <div class="result-card"><div class="result-role">Bediening</div><div class="result-count" id="rBediening">9</div><div class="result-unit">medewerkers</div></div>
+            <div class="result-card"><div class="result-role">Bar</div><div class="result-count" id="rBar">4</div><div class="result-unit">medewerkers</div></div>
+            <div class="result-card"><div class="result-role">Keuken</div><div class="result-count" id="rKeuken">3</div><div class="result-unit">medewerkers</div></div>
+          </div>
+          <div class="result-shifts">
+            <div class="shift-card"><div class="shift-time">11:00–15:00</div><div class="shift-nums" id="shift1">B:6 / Bar:3 / K:2</div></div>
+            <div class="shift-card"><div class="shift-time">15:00–19:00</div><div class="shift-nums" id="shift2">B:9 / Bar:4 / K:3</div></div>
+            <div class="shift-card"><div class="shift-time">19:00–23:00</div><div class="shift-nums" id="shift3">B:7 / Bar:3 / K:2</div></div>
+          </div>
+          <div class="result-prompt" id="resultPrompt">"Kopieer dit naar Claude voor een gedetailleerder advies..."</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SIMPLE TIMELINE -->
+    <div style="margin-top:16px">
+      <h3 style="font-family:'Space Mono',monospace;font-size:18px;font-weight:700;margin-bottom:24px">Hoe jouw werk verandert — stap voor stap</h3>
+      <div class="timeline-track">
+        <div class="t-phase"><div class="t-num">01</div><div class="t-period">Week 1–2</div><div class="t-title">Eerste stappen</div><ul class="t-items"><li>Account en app ingesteld</li><li>Persoonlijke instructie klaar</li><li>Eerste echte taken uitgevoerd</li><li>Team enthousiast en nieuwsgierig</li></ul></div>
+        <div class="t-phase"><div class="t-num">02</div><div class="t-period">Maand 1–3</div><div class="t-title">Vaste routines</div><ul class="t-items"><li>Vaste prompts per taaktype</li><li>Content klaar in fractie van tijd</li><li>Eerste automatiseringen draaien</li><li>Roosteradvies op basis van weer</li></ul></div>
+        <div class="t-phase"><div class="t-num">03</div><div class="t-period">Maand 3–6</div><div class="t-title">Slimmer werken</div><ul class="t-items"><li>Kassadata analyse maandelijks</li><li>Reviews automatisch geanalyseerd</li><li>Processen gedocumenteerd</li><li>Nieuwe medewerkers sneller ingewerkt</li></ul></div>
+        <div class="t-phase"><div class="t-num">04</div><div class="t-period">Maand 6–12</div><div class="t-title">AI-versneld team</div><ul class="t-items"><li>Jij focust op wat écht telt</li><li>Administratie 60% minder tijd</li><li>4 locaties werken als één merk</li><li>JFE is de beste werkgever van Breda</li></ul></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════ -->
+<!-- PAGE: LOCATIES -->
+<!-- ═══════════════════════════════════════════ -->
+<div class="page" id="page-locaties">
+  <div style="height:72px"></div>
+  <div class="section-pad reveal">
+    <div class="section-tag">Onze locaties</div>
+    <h2 class="section-title">4 locaties.<br><span class="accent">Één sterk merk.</span></h2>
+    <p class="section-desc">Claude werkt voor alle JFE locaties — maar past de toon, doelgroep en aanpak automatisch aan per concept. Zo heeft elke zaak zijn eigen stem.</p>
+  </div>
+  <div style="padding:0 48px 100px">
+    <div class="locations-grid reveal">
+      <div class="loc-card">
+        <div class="loc-num">01 — BREDA</div>
+        <div class="loc-name">Gastrobar de Markt</div>
+        <div class="loc-type">Grand café aan de Grote Markt van Breda. Breed publiek, dagelijks druk, sterk terras. De Markt is de sociale hub van het centrum — bruist van sfeer van lunch tot last order.</div>
+        <div class="loc-focus" style="margin-bottom:16px">
+          <span class="focus-tag">Grand café</span><span class="focus-tag">Terras</span><span class="focus-tag">Breed publiek</span><span class="focus-tag">Dagelijks open</span>
+        </div>
+        <div style="font-size:12px;color:var(--mint);font-family:'Space Mono',monospace;margin-bottom:8px">CLAUDE TOON VOOR DEZE LOCATIE</div>
+        <div style="font-size:13px;color:var(--gray);font-style:italic;line-height:1.5">"Zonnig, gastvrij, Bredas trots. Uitnodigend voor iedereen. Warm en direct."</div>
+      </div>
+      <div class="loc-card">
+        <div class="loc-num">02 — BREDA</div>
+        <div class="loc-name">Holy Moly</div>
+        <div class="loc-type">Entertainment- en comedy club in Breda. Grappige toon, jong publiek (20-40), regelmatige comedy shows en besloten entertainment events. Holy Moly is where Breda comes to laugh.</div>
+        <div class="loc-focus" style="margin-bottom:16px">
+          <span class="focus-tag">Comedy club</span><span class="focus-tag">Entertainment</span><span class="focus-tag">Jong publiek</span><span class="focus-tag">Besloten events</span>
+        </div>
+        <div style="font-size:12px;color:var(--mint);font-family:'Space Mono',monospace;margin-bottom:8px">CLAUDE TOON VOOR DEZE LOCATIE</div>
+        <div style="font-size:13px;color:var(--gray);font-style:italic;line-height:1.5">"Energiek, grappig, met een knipoog. Altijd met humor. Nooit saai."</div>
+      </div>
+      <div class="loc-card">
+        <div class="loc-num">03 — BREDA</div>
+        <div class="loc-name">Spinola</div>
+        <div class="loc-type">Exclusieve event locatie voor besloten feesten, bruiloften en zakelijke bijeenkomsten. Spinola is de plek waar bijzondere momenten onvergetelijk worden — stijlvol, zorgzaam en professioneel.</div>
+        <div class="loc-focus" style="margin-bottom:16px">
+          <span class="focus-tag">Besloten feesten</span><span class="focus-tag">Bruiloften</span><span class="focus-tag">B2B events</span><span class="focus-tag">Exclusief</span>
+        </div>
+        <div style="font-size:12px;color:var(--mint);font-family:'Space Mono',monospace;margin-bottom:8px">CLAUDE TOON VOOR DEZE LOCATIE</div>
+        <div style="font-size:13px;color:var(--gray);font-style:italic;line-height:1.5">"Warm en professioneel. Zorgzaam en exclusief. Elke detail telt."</div>
+      </div>
+      <div class="loc-card">
+        <div class="loc-num">04 — BREDA</div>
+        <div class="loc-name">De Huiskamer</div>
+        <div class="loc-type">Groot terras met 700 stoelen en gratis evenementen voor iedereen. De Huiskamer is de woonkamer van Breda — toegankelijk, warm en altijd iets te beleven. Groot in bereik, groot in hart.</div>
+        <div class="loc-focus" style="margin-bottom:16px">
+          <span class="focus-tag">700 stoelen terras</span><span class="focus-tag">Gratis events</span><span class="focus-tag">Voor iedereen</span><span class="focus-tag">Community</span>
+        </div>
+        <div style="font-size:12px;color:var(--mint);font-family:'Space Mono',monospace;margin-bottom:8px">CLAUDE TOON VOOR DEZE LOCATIE</div>
+        <div style="font-size:13px;color:var(--gray);font-style:italic;line-height:1.5">"Laagdrempelig, community-gevoel. Voor iedereen. Groot en warm tegelijk."</div>
+      </div>
+    </div>
+    <div class="info-box reveal">
+      <span class="info-icon">🔗</span>
+      <div><strong style="color:var(--mint)">Vertel Claude altijd voor welke locatie je werkt.</strong> <span style="color:var(--gray)">Zeg: "Dit is voor Gastrobar de Markt" of "Dit is voor Holy Moly". Claude past dan automatisch de toon, het publiek en de stijl aan. Zo heeft elke zaak zijn eigen unieke stem — zonder dat jij daar extra moeite voor doet.</span></div>
+    </div>
+  </div>
+
+  <!-- CTA -->
+  <div class="cta-section reveal">
+    <div class="cta-title">Klaar om te<br><span style="color:var(--mint)">starten?</span></div>
+    <p class="cta-sub">Maak vandaag je account aan. In 15 minuten ben je klaar. De concurrentie wacht niet.</p>
+    <div style="display:flex;gap:16px;justify-content:center;flex-wrap:wrap">
+      <a href="https://claude.ai" target="_blank" class="btn-primary">Account aanmaken →</a>
+      <button class="btn-outline" onclick="showPage('rollen')">Zie jouw rol</button>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER (always visible) -->
+<footer>
+  <div>
+    <div class="footer-brand">JFE HORECA<span>AI Platform · Breda 2025</span></div>
+  </div>
+  <ul class="footer-links">
+    <li><a onclick="showPage('home')">Home</a></li>
+    <li><a onclick="showPage('rollen')">Jouw rol</a></li>
+    <li><a onclick="showPage('starten')">Starten</a></li>
+    <li><a onclick="showPage('roadmap')">Roadmap</a></li>
+    <li><a onclick="showPage('locaties')">Locaties</a></li>
+  </ul>
+  <div class="footer-copy">Gastrobar de Markt · Holy Moly · Spinola · De Huiskamer</div>
+</footer>
+
+<script>
+// PAGE NAVIGATION
+function showPage(id) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById('page-' + id).classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+  // Trigger reveal for new page
+  setTimeout(() => {
+    document.querySelectorAll('#page-' + id + ' .reveal').forEach(el => {
+      observer.observe(el);
+    });
+  }, 50);
+}
+
+// TABS
+function switchTab(btn, id) {
+  const nav = btn.closest('.tabs-nav');
+  nav.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  const wrap = btn.closest('.tabs-wrap') || btn.closest('.page');
+  wrap.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+  document.getElementById('tab-' + id).classList.add('active');
+}
+
+// LOCATION TABS
+function switchLoc(el, id) {
+  const wrap = el.closest('.role-box');
+  wrap.querySelectorAll('.loc-tab').forEach(t => t.classList.remove('active'));
+  el.classList.add('active');
+  wrap.querySelectorAll('.loc-panel').forEach(p => p.classList.remove('active'));
+  document.getElementById('loc-' + id).classList.add('active');
+}
+
+// ROADMAP DETAIL
+function showRmDetail(n) {
+  document.querySelectorAll('.rm-phase').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.rm-detail').forEach(d => d.classList.remove('active'));
+  event.currentTarget.classList.add('active');
+  document.getElementById('rm-detail-' + n).classList.add('active');
+}
+
+// FAQ
+function toggleFaq(el) {
+  const was = el.classList.contains('open');
+  el.closest('.faq-grid').querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+  if (!was) el.classList.add('open');
+}
+
+// COPY PROMPT
+function copyPrompt(btn) {
+  const text = btn.closest('.prompt-card').querySelector('.prompt-text').textContent.trim();
+  navigator.clipboard.writeText(text).then(() => {
+    btn.textContent = 'Gekopieerd!';
+    btn.classList.add('copied');
+    setTimeout(() => { btn.textContent = 'Kopieer'; btn.classList.remove('copied'); }, 2000);
+  }).catch(() => {
+    btn.textContent = 'Kopieer handmatig';
+    setTimeout(() => { btn.textContent = 'Kopieer'; }, 2000);
+  });
+}
+
+// WEATHER CALCULATOR
+let weatherType = 'zonnig';
+function setWeather(el, type) {
+  document.querySelectorAll('.weather-toggle').forEach(t => t.classList.remove('active'));
+  el.classList.add('active');
+  weatherType = type;
+}
+function updateSlider() {
+  document.getElementById('tempVal').textContent = document.getElementById('tempSlider').value + '°C';
+  document.getElementById('bezVal').textContent = document.getElementById('bezSlider').value;
+}
+function calculateRoster() {
+  const temp = parseInt(document.getElementById('tempSlider').value);
+  const bez = parseInt(document.getElementById('bezSlider').value);
+  const icons = { zonnig:'☀️', bewolkt:'⛅', regen:'🌧', onweer:'⛈' };
+  const titles = { zonnig:'Zonnige dag', bewolkt:'Bewolkte dag', regen:'Regenachtige dag', onweer:'Onweer verwacht' };
+
+  let bFactor = 1.0;
+  if (weatherType === 'bewolkt') bFactor = 0.75;
+  if (weatherType === 'regen') bFactor = 0.35;
+  if (weatherType === 'onweer') bFactor = 0.15;
+  if (temp >= 25) bFactor *= 1.15;
+  if (temp <= 12) bFactor *= 0.7;
+
+  const effectiveBez = Math.round(Math.min(700, bez * bFactor));
+  const bezPct = Math.round((effectiveBez / 700) * 100);
+
+  let bed, bar, keu;
+  if (effectiveBez >= 500) { bed = 12; bar = 5; keu = 4; }
+  else if (effectiveBez >= 350) { bed = 9; bar = 4; keu = 3; }
+  else if (effectiveBez >= 200) { bed = 6; bar = 3; keu = 2; }
+  else if (effectiveBez >= 100) { bed = 4; bar = 2; keu = 2; }
+  else { bed = 3; bar = 2; keu = 1; }
+
+  document.getElementById('resultIcon').textContent = icons[weatherType];
+  document.getElementById('resultTitle').textContent = titles[weatherType] + ' — ' + temp + '°C';
+  document.getElementById('resultSub').textContent = `Verwachte bezetting: ~${effectiveBez} personen (${bezPct}% van terras)`;
+  document.getElementById('rBediening').textContent = bed;
+  document.getElementById('rBar').textContent = bar;
+  document.getElementById('rKeuken').textContent = keu;
+
+  const s1b = Math.round(bed * 0.65), s1ba = Math.round(bar * 0.7), s1k = Math.round(keu * 0.7);
+  const s2b = bed, s2ba = bar, s2k = keu;
+  const s3b = Math.round(bed * 0.75), s3ba = Math.round(bar * 0.75), s3k = Math.round(keu * 0.7);
+  document.getElementById('shift1').textContent = `B:${s1b} / Bar:${s1ba} / K:${s1k}`;
+  document.getElementById('shift2').textContent = `B:${s2b} / Bar:${s2ba} / K:${s2k}`;
+  document.getElementById('shift3').textContent = `B:${s3b} / Bar:${s3ba} / K:${s3k}`;
+
+  document.getElementById('resultPrompt').textContent = `Claude prompt: "Weersverwachting De Huiskamer: ${temp}°C, ${weatherType}. Verwachte bezetting ~${effectiveBez} personen. Geef een concreet roosteradvies voor zaterdag inclusief taakverdeling per dagdeel. Rekening houden met: drankpauze personeel, briefing moment en flex bij afwijkende bezetting."`;
+
+  document.getElementById('weatherResult').classList.add('show');
+}
+
+// SCROLL REVEAL
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+      observer.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.08 });
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+// PROGRESS BAR
+window.addEventListener('scroll', () => {
+  const s = document.documentElement.scrollTop;
+  const h = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+  document.getElementById('progressBar').style.width = (s / h * 100) + '%';
+});
+</script>
+</body>
+</html>
